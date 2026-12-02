@@ -1,0 +1,1184 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-02T08:08:23.733884+00:00",
+  "primary_outcome": "visit",
+  "secondary_outcome": "conversion",
+  "data": {
+    "source_path": "C:\\Users\\L1836\\Documents\\ChatGPT\\找实习\\criteo-uplift-causal-analysis\\data\\raw\\synthetic_rct.csv",
+    "source_kind": "synthetic_rct",
+    "is_synthetic_smoke_test": true,
+    "requested_sample_size": 1000000,
+    "rows_loaded": 30000,
+    "rows_in_source_estimate": null,
+    "sampling_note": "All rows read because the file was no larger than the requested cap.",
+    "data_url": "https://huggingface.co/datasets/criteo/criteo-uplift/resolve/82811785048bb633de2d55c02bab4e57066e6423/criteo-research-uplift-v2.1.csv.gz",
+    "data_revision": "82811785048bb633de2d55c02bab4e57066e6423",
+    "data_sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc",
+    "data_page": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+    "data_license": "CC BY-NC-SA 4.0",
+    "criteo_total_rows": 13979592,
+    "download_attempts": [],
+    "blockers": []
+  },
+  "config": {
+    "seed": 42,
+    "validation_fraction": 0.3,
+    "n_bootstrap": 500,
+    "xgb_fixed_hyperparameters": true,
+    "sample_size": 1000000,
+    "synthetic_rows": 30000
+  },
+  "environment": {
+    "python": "3.13.5",
+    "python_executable": "D:\\R-4.4.1\\anaconda3\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "joblib": "1.4.2",
+      "matplotlib": "3.10.0",
+      "nbclient": "0.10.2",
+      "nbconvert": "7.16.6",
+      "nbformat": "5.10.4",
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "seaborn": "0.13.2",
+      "xgboost": "3.3.0"
+    }
+  },
+  "eda": {
+    "rows_after_cleaning": 30000,
+    "analysis_rows": 30000,
+    "treatment_count": 15009,
+    "control_count": 14991,
+    "treatment_share": 0.5003,
+    "outcome_rates": {
+      "visit": {
+        "overall": 0.24763333333333334,
+        "control": 0.235608031485558,
+        "treatment": 0.25964421347191685,
+        "unadjusted_difference": 0.024036181986358846
+      },
+      "conversion": {
+        "overall": 0.006633333333333333,
+        "control": 0.006070308851977854,
+        "treatment": 0.007195682590445732,
+        "unadjusted_difference": 0.0011253737384678787
+      }
+    },
+    "cleaning": {
+      "rows_before_cleaning": 30000,
+      "rows_after_cleaning": 30000,
+      "rows_dropped_missing": 0,
+      "missing_by_column": {
+        "f0": 0,
+        "f1": 0,
+        "f2": 0,
+        "f3": 0,
+        "f4": 0,
+        "f5": 0,
+        "f6": 0,
+        "f7": 0,
+        "f8": 0,
+        "f9": 0,
+        "f10": 0,
+        "f11": 0,
+        "treatment": 0,
+        "visit": 0,
+        "conversion": 0,
+        "exposure": 0
+      },
+      "duplicate_feature_rows": 0
+    },
+    "exposure_rate": {
+      "overall": 0.3290666666666667,
+      "control": 0.0,
+      "treatment": 0.6577386901192618
+    }
+  },
+  "balance": {
+    "unadjusted_max_abs_smd": 0.024974963662645743,
+    "weighted_max_abs_smd": 3.6262075724639645e-05,
+    "unadjusted_all_abs_smd_below_0_1": true,
+    "weighted_all_abs_smd_below_0_1": true
+  },
+  "propensity": {
+    "auc": 0.5108703394688778,
+    "min": 0.4651223029133172,
+    "p01": 0.4776842376428103,
+    "median": 0.5003521033957885,
+    "p99": 0.523304970377141,
+    "max": 0.5362045837826122,
+    "share_below_0_01": 0.0,
+    "share_above_0_99": 0.0
+  },
+  "outcomes": {
+    "visit": {
+      "split": {
+        "train_rows": 21000,
+        "validation_rows": 9000,
+        "validation_fraction": 0.3,
+        "stratified_by": "treatment x visit"
+      },
+      "ate_bootstrap": {
+        "estimate": 0.02400207881522548,
+        "ci_low": 0.00550503204623552,
+        "ci_high": 0.041752970572245765,
+        "confidence_level": 0.95,
+        "n_bootstrap": 500
+      },
+      "best_model": "x_learner",
+      "best_model_selection_metric": "qini_coefficient",
+      "models": {
+        "response_baseline": {
+          "metrics": {
+            "ate": 0.02400207881522548,
+            "auuc": 0.047024364244893015,
+            "auuc_gain_over_random": 0.023022285429667534,
+            "qini_auc": 0.009132554061762034,
+            "qini_coefficient": -0.002868485345850706,
+            "selected_decile_uplift": {
+              "1": 0.05133931880284015,
+              "2": 0.10083859100888037,
+              "3": 0.025432994127803144,
+              "4": -0.02223320158102765,
+              "5": 0.007896076173911332,
+              "6": 0.044909690856291956,
+              "7": 0.003067196335195088,
+              "8": 0.017456543979914113,
+              "9": -0.012124953697987405,
+              "10": -0.0045136025363088205
+            },
+            "top_fraction_uplift": {
+              "top_10pct": 0.05133931880284015,
+              "top_20pct": 0.07503419744436668,
+              "top_30pct": 0.06331086523751728
+            },
+            "top_decile_share_of_positive_increment": 0.2045876889257433,
+            "fit_and_score_seconds": 0.2
+          },
+          "decile_table": [
+            {
+              "decile": 1,
+              "n_users": 900,
+              "treatment_count": 461,
+              "control_count": 439,
+              "treatment_rate": 0.702819956616052,
+              "control_rate": 0.6514806378132119,
+              "uplift": 0.05133931880284015,
+              "incremental_outcomes_per_1000": 51.339318802840154,
+              "share_of_positive_increment": 0.2045876889257433
+            },
+            {
+              "decile": 2,
+              "n_users": 900,
+              "treatment_count": 466,
+              "control_count": 434,
+              "treatment_rate": 0.5386266094420601,
+              "control_rate": 0.4377880184331797,
+              "uplift": 0.10083859100888037,
+              "incremental_outcomes_per_1000": 100.83859100888037,
+              "share_of_positive_increment": 0.40184277411748165
+            },
+            {
+              "decile": 3,
+              "n_users": 900,
+              "treatment_count": 431,
+              "control_count": 469,
+              "treatment_rate": 0.44547563805104406,
+              "control_rate": 0.4200426439232409,
+              "uplift": 0.025432994127803144,
+              "incremental_outcomes_per_1000": 25.432994127803145,
+              "share_of_positive_increment": 0.10135073102647779
+            },
+            {
+              "decile": 4,
+              "n_users": 900,
+              "treatment_count": 440,
+              "control_count": 460,
+              "treatment_rate": 0.28863636363636364,
+              "control_rate": 0.3108695652173913,
+              "uplift": -0.02223320158102765,
+              "incremental_outcomes_per_1000": -22.23320158102765,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 5,
+              "n_users": 900,
+              "treatment_count": 461,
+              "control_count": 439,
+              "treatment_rate": 0.20607375271149675,
+              "control_rate": 0.19817767653758542,
+              "uplift": 0.007896076173911332,
+              "incremental_outcomes_per_1000": 7.896076173911331,
+              "share_of_positive_increment": 0.03146594099165914
+            },
+            {
+              "decile": 6,
+              "n_users": 900,
+              "treatment_count": 469,
+              "control_count": 431,
+              "treatment_rate": 0.17484008528784648,
+              "control_rate": 0.12993039443155452,
+              "uplift": 0.044909690856291956,
+              "incremental_outcomes_per_1000": 44.90969085629196,
+              "share_of_positive_increment": 0.17896555850191898
+            },
+            {
+              "decile": 7,
+              "n_users": 900,
+              "treatment_count": 431,
+              "control_count": 469,
+              "treatment_rate": 0.09048723897911833,
+              "control_rate": 0.08742004264392324,
+              "uplift": 0.003067196335195088,
+              "incremental_outcomes_per_1000": 3.067196335195088,
+              "share_of_positive_increment": 0.012222807476447429
+            },
+            {
+              "decile": 8,
+              "n_users": 900,
+              "treatment_count": 437,
+              "control_count": 463,
+              "treatment_rate": 0.08009153318077804,
+              "control_rate": 0.06263498920086392,
+              "uplift": 0.017456543979914113,
+              "incremental_outcomes_per_1000": 17.456543979914112,
+              "share_of_positive_increment": 0.06956449896027159
+            },
+            {
+              "decile": 9,
+              "n_users": 900,
+              "treatment_count": 455,
+              "control_count": 445,
+              "treatment_rate": 0.03956043956043956,
+              "control_rate": 0.051685393258426963,
+              "uplift": -0.012124953697987405,
+              "incremental_outcomes_per_1000": -12.124953697987404,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 10,
+              "n_users": 900,
+              "treatment_count": 451,
+              "control_count": 449,
+              "treatment_rate": 0.013303769401330377,
+              "control_rate": 0.017817371937639197,
+              "uplift": -0.0045136025363088205,
+              "incremental_outcomes_per_1000": -4.51360253630882,
+              "share_of_positive_increment": 0.0
+            }
+          ],
+          "top_fraction_table": [
+            {
+              "fraction_selected": 0.1,
+              "selected_count": 900,
+              "treatment_rate": 0.702819956616052,
+              "control_rate": 0.6514806378132119,
+              "uplift": 0.05133931880284015,
+              "incremental_outcomes_per_1000": 51.339318802840154
+            },
+            {
+              "fraction_selected": 0.2,
+              "selected_count": 1800,
+              "treatment_rate": 0.6202804746494067,
+              "control_rate": 0.54524627720504,
+              "uplift": 0.07503419744436668,
+              "incremental_outcomes_per_1000": 75.03419744436668
+            },
+            {
+              "fraction_selected": 0.3,
+              "selected_count": 2700,
+              "treatment_rate": 0.56480117820324,
+              "control_rate": 0.5014903129657228,
+              "uplift": 0.06331086523751728,
+              "incremental_outcomes_per_1000": 63.31086523751728
+            }
+          ]
+        },
+        "two_model": {
+          "metrics": {
+            "ate": 0.02400207881522548,
+            "auuc": 0.069238768972963,
+            "auuc_gain_over_random": 0.045236690157737514,
+            "qini_auc": 0.011667045594279701,
+            "qini_coefficient": -0.00033399381333303925,
+            "selected_decile_uplift": {
+              "1": 0.13723843585133078,
+              "2": 0.05260038231473296,
+              "3": 0.05464426877470355,
+              "4": 0.047629864838838715,
+              "5": 0.019437900943745645,
+              "6": -0.03580411011023871,
+              "7": -0.00990054942609453,
+              "8": -0.034995357657889,
+              "9": 0.010479152963983163,
+              "10": -0.022642182207167072
+            },
+            "top_fraction_uplift": {
+              "top_10pct": 0.13723843585133078,
+              "top_20pct": 0.09422480768494779,
+              "top_30pct": 0.07967761530142076
+            },
+            "top_decile_share_of_positive_increment": 0.4261666100288128,
+            "fit_and_score_seconds": 0.35
+          },
+          "decile_table": [
+            {
+              "decile": 1,
+              "n_users": 900,
+              "treatment_count": 442,
+              "control_count": 458,
+              "treatment_rate": 0.49095022624434387,
+              "control_rate": 0.3537117903930131,
+              "uplift": 0.13723843585133078,
+              "incremental_outcomes_per_1000": 137.23843585133076,
+              "share_of_positive_increment": 0.4261666100288128
+            },
+            {
+              "decile": 2,
+              "n_users": 900,
+              "treatment_count": 457,
+              "control_count": 443,
+              "treatment_rate": 0.40700218818380746,
+              "control_rate": 0.3544018058690745,
+              "uplift": 0.05260038231473296,
+              "incremental_outcomes_per_1000": 52.60038231473296,
+              "share_of_positive_increment": 0.16334000368215282
+            },
+            {
+              "decile": 3,
+              "n_users": 900,
+              "treatment_count": 460,
+              "control_count": 440,
+              "treatment_rate": 0.29782608695652174,
+              "control_rate": 0.2431818181818182,
+              "uplift": 0.05464426877470355,
+              "incremental_outcomes_per_1000": 54.64426877470355,
+              "share_of_positive_increment": 0.16968688572380652
+            },
+            {
+              "decile": 4,
+              "n_users": 900,
+              "treatment_count": 449,
+              "control_count": 451,
+              "treatment_rate": 0.24053452115812918,
+              "control_rate": 0.19290465631929046,
+              "uplift": 0.047629864838838715,
+              "incremental_outcomes_per_1000": 47.629864838838714,
+              "share_of_positive_increment": 0.14790505231702997
+            },
+            {
+              "decile": 5,
+              "n_users": 900,
+              "treatment_count": 447,
+              "control_count": 453,
+              "treatment_rate": 0.1342281879194631,
+              "control_rate": 0.11479028697571744,
+              "uplift": 0.019437900943745645,
+              "incremental_outcomes_per_1000": 19.437900943745646,
+              "share_of_positive_increment": 0.06036052728148034
+            },
+            {
+              "decile": 6,
+              "n_users": 900,
+              "treatment_count": 461,
+              "control_count": 439,
+              "treatment_rate": 0.07809110629067245,
+              "control_rate": 0.11389521640091116,
+              "uplift": -0.03580411011023871,
+              "incremental_outcomes_per_1000": -35.80411011023871,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 7,
+              "n_users": 900,
+              "treatment_count": 433,
+              "control_count": 467,
+              "treatment_rate": 0.09930715935334873,
+              "control_rate": 0.10920770877944326,
+              "uplift": -0.00990054942609453,
+              "incremental_outcomes_per_1000": -9.900549426094528,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 8,
+              "n_users": 900,
+              "treatment_count": 446,
+              "control_count": 454,
+              "treatment_rate": 0.13901345291479822,
+              "control_rate": 0.17400881057268722,
+              "uplift": -0.034995357657889,
+              "incremental_outcomes_per_1000": -34.995357657888995,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 9,
+              "n_users": 900,
+              "treatment_count": 433,
+              "control_count": 467,
+              "treatment_rate": 0.2909930715935335,
+              "control_rate": 0.28051391862955033,
+              "uplift": 0.010479152963983163,
+              "incremental_outcomes_per_1000": 10.479152963983163,
+              "share_of_positive_increment": 0.03254092096671754
+            },
+            {
+              "decile": 10,
+              "n_users": 900,
+              "treatment_count": 474,
+              "control_count": 426,
+              "treatment_rate": 0.4092827004219409,
+              "control_rate": 0.431924882629108,
+              "uplift": -0.022642182207167072,
+              "incremental_outcomes_per_1000": -22.64218220716707,
+              "share_of_positive_increment": 0.0
+            }
+          ],
+          "top_fraction_table": [
+            {
+              "fraction_selected": 0.1,
+              "selected_count": 900,
+              "treatment_rate": 0.49095022624434387,
+              "control_rate": 0.3537117903930131,
+              "uplift": 0.13723843585133078,
+              "incremental_outcomes_per_1000": 137.23843585133076
+            },
+            {
+              "fraction_selected": 0.2,
+              "selected_count": 1800,
+              "treatment_rate": 0.4482758620689655,
+              "control_rate": 0.35405105438401774,
+              "uplift": 0.09422480768494779,
+              "incremental_outcomes_per_1000": 94.22480768494779
+            },
+            {
+              "fraction_selected": 0.3,
+              "selected_count": 2700,
+              "treatment_rate": 0.3973509933774834,
+              "control_rate": 0.31767337807606266,
+              "uplift": 0.07967761530142076,
+              "incremental_outcomes_per_1000": 79.67761530142076
+            }
+          ]
+        },
+        "x_learner": {
+          "metrics": {
+            "ate": 0.02400207881522548,
+            "auuc": 0.07077991192748131,
+            "auuc_gain_over_random": 0.046777833112255834,
+            "qini_auc": 0.01256880803104887,
+            "qini_coefficient": 0.0005677686234361306,
+            "selected_decile_uplift": {
+              "1": 0.13464302117131133,
+              "2": 0.10647218876845532,
+              "3": 0.0816949554427078,
+              "4": -0.05690252350321623,
+              "5": 0.020579343595012733,
+              "6": -0.030708599197961317,
+              "7": 0.02261942423283772,
+              "8": -0.026269589686021028,
+              "9": -0.006404554349759839,
+              "10": -0.033362143474503
+            },
+            "top_fraction_uplift": {
+              "top_10pct": 0.13464302117131133,
+              "top_20pct": 0.117965367965368,
+              "top_30pct": 0.10637746530835435
+            },
+            "top_decile_share_of_positive_increment": 0.36786812821844295,
+            "fit_and_score_seconds": 0.61
+          },
+          "decile_table": [
+            {
+              "decile": 1,
+              "n_users": 900,
+              "treatment_count": 447,
+              "control_count": 453,
+              "treatment_rate": 0.4988814317673378,
+              "control_rate": 0.36423841059602646,
+              "uplift": 0.13464302117131133,
+              "incremental_outcomes_per_1000": 134.64302117131132,
+              "share_of_positive_increment": 0.36786812821844295
+            },
+            {
+              "decile": 2,
+              "n_users": 900,
+              "treatment_count": 477,
+              "control_count": 423,
+              "treatment_rate": 0.40670859538784065,
+              "control_rate": 0.30023640661938533,
+              "uplift": 0.10647218876845532,
+              "incremental_outcomes_per_1000": 106.47218876845533,
+              "share_of_positive_increment": 0.2909005193795959
+            },
+            {
+              "decile": 3,
+              "n_users": 900,
+              "treatment_count": 458,
+              "control_count": 442,
+              "treatment_rate": 0.3056768558951965,
+              "control_rate": 0.2239819004524887,
+              "uplift": 0.0816949554427078,
+              "incremental_outcomes_per_1000": 81.6949554427078,
+              "share_of_positive_increment": 0.22320481286111743
+            },
+            {
+              "decile": 4,
+              "n_users": 900,
+              "treatment_count": 470,
+              "control_count": 430,
+              "treatment_rate": 0.16170212765957448,
+              "control_rate": 0.2186046511627907,
+              "uplift": -0.05690252350321623,
+              "incremental_outcomes_per_1000": -56.90252350321623,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 5,
+              "n_users": 900,
+              "treatment_count": 442,
+              "control_count": 458,
+              "treatment_rate": 0.1515837104072398,
+              "control_rate": 0.13100436681222707,
+              "uplift": 0.020579343595012733,
+              "incremental_outcomes_per_1000": 20.579343595012734,
+              "share_of_positive_increment": 0.056226342385984694
+            },
+            {
+              "decile": 6,
+              "n_users": 900,
+              "treatment_count": 446,
+              "control_count": 454,
+              "treatment_rate": 0.13228699551569506,
+              "control_rate": 0.16299559471365638,
+              "uplift": -0.030708599197961317,
+              "incremental_outcomes_per_1000": -30.708599197961316,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 7,
+              "n_users": 900,
+              "treatment_count": 436,
+              "control_count": 464,
+              "treatment_rate": 0.16055045871559634,
+              "control_rate": 0.13793103448275862,
+              "uplift": 0.02261942423283772,
+              "incremental_outcomes_per_1000": 22.61942423283772,
+              "share_of_positive_increment": 0.061800197154859064
+            },
+            {
+              "decile": 8,
+              "n_users": 900,
+              "treatment_count": 433,
+              "control_count": 467,
+              "treatment_rate": 0.16859122401847576,
+              "control_rate": 0.1948608137044968,
+              "uplift": -0.026269589686021028,
+              "incremental_outcomes_per_1000": -26.26958968602103,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 9,
+              "n_users": 900,
+              "treatment_count": 438,
+              "control_count": 462,
+              "treatment_rate": 0.2100456621004566,
+              "control_rate": 0.21645021645021645,
+              "uplift": -0.006404554349759839,
+              "incremental_outcomes_per_1000": -6.404554349759839,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 10,
+              "n_users": 900,
+              "treatment_count": 455,
+              "control_count": 445,
+              "treatment_rate": 0.38461538461538464,
+              "control_rate": 0.41797752808988764,
+              "uplift": -0.033362143474503,
+              "incremental_outcomes_per_1000": -33.362143474503,
+              "share_of_positive_increment": 0.0
+            }
+          ],
+          "top_fraction_table": [
+            {
+              "fraction_selected": 0.1,
+              "selected_count": 900,
+              "treatment_rate": 0.4988814317673378,
+              "control_rate": 0.36423841059602646,
+              "uplift": 0.13464302117131133,
+              "incremental_outcomes_per_1000": 134.64302117131132
+            },
+            {
+              "fraction_selected": 0.2,
+              "selected_count": 1800,
+              "treatment_rate": 0.4512987012987013,
+              "control_rate": 0.3333333333333333,
+              "uplift": 0.117965367965368,
+              "incremental_outcomes_per_1000": 117.96536796536799
+            },
+            {
+              "fraction_selected": 0.3,
+              "selected_count": 2700,
+              "treatment_rate": 0.4030390738060782,
+              "control_rate": 0.2966616084977238,
+              "uplift": 0.10637746530835435,
+              "incremental_outcomes_per_1000": 106.37746530835435
+            }
+          ]
+        }
+      },
+      "segment_summary": {
+        "high_quantile_threshold": 0.09010715097565392,
+        "low_quantile_threshold": -0.032583532109649205,
+        "high_group_rows": 1800,
+        "low_group_rows": 1800,
+        "high_group_treatment_rate": 0.5133333333333333,
+        "low_group_treatment_rate": 0.4961111111111111,
+        "outcome": "visit",
+        "best_model": "x_learner",
+        "top_20pct_observed_uplift": 0.117965367965368,
+        "bottom_decile_observed_uplift": -0.033362143474503
+      }
+    },
+    "conversion": {
+      "split": {
+        "train_rows": 21000,
+        "validation_rows": 9000,
+        "validation_fraction": 0.3,
+        "stratified_by": "treatment x conversion"
+      },
+      "ate_bootstrap": {
+        "estimate": 0.0013244450330866814,
+        "ci_low": -0.0016168101073555322,
+        "ci_high": 0.004825519362503208,
+        "confidence_level": 0.95,
+        "n_bootstrap": 500
+      },
+      "best_model": "x_learner",
+      "best_model_selection_metric": "qini_coefficient",
+      "models": {
+        "response_baseline": {
+          "metrics": {
+            "ate": 0.0013244450330866814,
+            "auuc": 0.0008351872012757297,
+            "auuc_gain_over_random": -0.0004892578318109517,
+            "qini_auc": 0.0003905658198840318,
+            "qini_coefficient": -0.0002716566966593089,
+            "selected_decile_uplift": {
+              "1": -0.0026696329254727487,
+              "2": 0.001315926169615957,
+              "3": 0.011250271626400112,
+              "4": 0.0065779077117572695,
+              "5": -0.00012850230562790662,
+              "6": -0.0023148148148148147,
+              "7": -0.002380952380952381,
+              "8": 0.0,
+              "9": 0.0021691973969631237,
+              "10": 0.002288329519450801
+            },
+            "top_fraction_uplift": {
+              "top_10pct": -0.0026696329254727487,
+              "top_20pct": -0.0006280568317252773,
+              "top_30pct": 0.0031629999297111116
+            },
+            "top_decile_share_of_positive_increment": 0.0,
+            "fit_and_score_seconds": 0.12
+          },
+          "decile_table": [
+            {
+              "decile": 1,
+              "n_users": 900,
+              "treatment_count": 435,
+              "control_count": 465,
+              "treatment_rate": 0.02528735632183908,
+              "control_rate": 0.02795698924731183,
+              "uplift": -0.0026696329254727487,
+              "incremental_outcomes_per_1000": -2.6696329254727487,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 2,
+              "n_users": 900,
+              "treatment_count": 431,
+              "control_count": 469,
+              "treatment_rate": 0.016241299303944315,
+              "control_rate": 0.014925373134328358,
+              "uplift": 0.001315926169615957,
+              "incremental_outcomes_per_1000": 1.315926169615957,
+              "share_of_positive_increment": 0.05575572680588731
+            },
+            {
+              "decile": 3,
+              "n_users": 900,
+              "treatment_count": 446,
+              "control_count": 454,
+              "treatment_rate": 0.013452914798206279,
+              "control_rate": 0.0022026431718061676,
+              "uplift": 0.011250271626400112,
+              "incremental_outcomes_per_1000": 11.250271626400112,
+              "share_of_positive_increment": 0.4766734530985528
+            },
+            {
+              "decile": 4,
+              "n_users": 900,
+              "treatment_count": 452,
+              "control_count": 448,
+              "treatment_rate": 0.01327433628318584,
+              "control_rate": 0.006696428571428571,
+              "uplift": 0.0065779077117572695,
+              "incremental_outcomes_per_1000": 6.57790771175727,
+              "share_of_positive_increment": 0.2787056248285666
+            },
+            {
+              "decile": 5,
+              "n_users": 900,
+              "treatment_count": 463,
+              "control_count": 437,
+              "treatment_rate": 0.0021598272138228943,
+              "control_rate": 0.002288329519450801,
+              "uplift": -0.00012850230562790662,
+              "incremental_outcomes_per_1000": -0.12850230562790663,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 6,
+              "n_users": 900,
+              "treatment_count": 468,
+              "control_count": 432,
+              "treatment_rate": 0.0,
+              "control_rate": 0.0023148148148148147,
+              "uplift": -0.0023148148148148147,
+              "incremental_outcomes_per_1000": -2.314814814814815,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 7,
+              "n_users": 900,
+              "treatment_count": 480,
+              "control_count": 420,
+              "treatment_rate": 0.0,
+              "control_rate": 0.002380952380952381,
+              "uplift": -0.002380952380952381,
+              "incremental_outcomes_per_1000": -2.3809523809523814,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 8,
+              "n_users": 900,
+              "treatment_count": 430,
+              "control_count": 470,
+              "treatment_rate": 0.0,
+              "control_rate": 0.0,
+              "uplift": 0.0,
+              "incremental_outcomes_per_1000": 0.0,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 9,
+              "n_users": 900,
+              "treatment_count": 461,
+              "control_count": 439,
+              "treatment_rate": 0.0021691973969631237,
+              "control_rate": 0.0,
+              "uplift": 0.0021691973969631237,
+              "incremental_outcomes_per_1000": 2.1691973969631237,
+              "share_of_positive_increment": 0.09190878656088641
+            },
+            {
+              "decile": 10,
+              "n_users": 900,
+              "treatment_count": 437,
+              "control_count": 463,
+              "treatment_rate": 0.002288329519450801,
+              "control_rate": 0.0,
+              "uplift": 0.002288329519450801,
+              "incremental_outcomes_per_1000": 2.288329519450801,
+              "share_of_positive_increment": 0.09695640870610672
+            }
+          ],
+          "top_fraction_table": [
+            {
+              "fraction_selected": 0.1,
+              "selected_count": 900,
+              "treatment_rate": 0.02528735632183908,
+              "control_rate": 0.02795698924731183,
+              "uplift": -0.0026696329254727487,
+              "incremental_outcomes_per_1000": -2.6696329254727487
+            },
+            {
+              "fraction_selected": 0.2,
+              "selected_count": 1800,
+              "treatment_rate": 0.020785219399538105,
+              "control_rate": 0.021413276231263382,
+              "uplift": -0.0006280568317252773,
+              "incremental_outcomes_per_1000": -0.6280568317252773
+            },
+            {
+              "fraction_selected": 0.3,
+              "selected_count": 2700,
+              "treatment_rate": 0.018292682926829267,
+              "control_rate": 0.015129682997118156,
+              "uplift": 0.0031629999297111116,
+              "incremental_outcomes_per_1000": 3.1629999297111118
+            }
+          ]
+        },
+        "two_model": {
+          "metrics": {
+            "ate": 0.0013244450330866814,
+            "auuc": 0.0010465016900775255,
+            "auuc_gain_over_random": -0.0002779433430091559,
+            "qini_auc": 0.0004094576040044853,
+            "qini_coefficient": -0.0002527649125388554,
+            "selected_decile_uplift": {
+              "1": -0.005496678266371402,
+              "2": 0.009999207983526055,
+              "3": 0.006279543521686675,
+              "4": -9.876591983170192e-06,
+              "5": 0.0,
+              "6": 0.0022271714922048997,
+              "7": 0.0,
+              "8": 0.0021231422505307855,
+              "9": -0.004712996309634965,
+              "10": 0.005335968379446641
+            },
+            "top_fraction_uplift": {
+              "top_10pct": -0.005496678266371402,
+              "top_20pct": 0.0023148148148148147,
+              "top_30pct": 0.0033148564842763843
+            },
+            "top_decile_share_of_positive_increment": 0.0,
+            "fit_and_score_seconds": 0.24
+          },
+          "decile_table": [
+            {
+              "decile": 1,
+              "n_users": 900,
+              "treatment_count": 436,
+              "control_count": 464,
+              "treatment_rate": 0.016055045871559634,
+              "control_rate": 0.021551724137931036,
+              "uplift": -0.005496678266371402,
+              "incremental_outcomes_per_1000": -5.496678266371402,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 2,
+              "n_users": 900,
+              "treatment_count": 428,
+              "control_count": 472,
+              "treatment_rate": 0.016355140186915886,
+              "control_rate": 0.006355932203389831,
+              "uplift": 0.009999207983526055,
+              "incremental_outcomes_per_1000": 9.999207983526055,
+              "share_of_positive_increment": 0.38510283202468654
+            },
+            {
+              "decile": 3,
+              "n_users": 900,
+              "treatment_count": 466,
+              "control_count": 434,
+              "treatment_rate": 0.008583690987124463,
+              "control_rate": 0.002304147465437788,
+              "uplift": 0.006279543521686675,
+              "incremental_outcomes_per_1000": 6.279543521686675,
+              "share_of_positive_increment": 0.2418461540161953
+            },
+            {
+              "decile": 4,
+              "n_users": 900,
+              "treatment_count": 451,
+              "control_count": 449,
+              "treatment_rate": 0.0022172949002217295,
+              "control_rate": 0.0022271714922048997,
+              "uplift": -9.876591983170192e-06,
+              "incremental_outcomes_per_1000": -0.009876591983170192,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 5,
+              "n_users": 900,
+              "treatment_count": 450,
+              "control_count": 450,
+              "treatment_rate": 0.0,
+              "control_rate": 0.0,
+              "uplift": 0.0,
+              "incremental_outcomes_per_1000": 0.0,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 6,
+              "n_users": 900,
+              "treatment_count": 449,
+              "control_count": 451,
+              "treatment_rate": 0.0022271714922048997,
+              "control_rate": 0.0,
+              "uplift": 0.0022271714922048997,
+              "incremental_outcomes_per_1000": 2.2271714922048997,
+              "share_of_positive_increment": 0.08577579848982236
+            },
+            {
+              "decile": 7,
+              "n_users": 900,
+              "treatment_count": 453,
+              "control_count": 447,
+              "treatment_rate": 0.0,
+              "control_rate": 0.0,
+              "uplift": 0.0,
+              "incremental_outcomes_per_1000": 0.0,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 8,
+              "n_users": 900,
+              "treatment_count": 471,
+              "control_count": 429,
+              "treatment_rate": 0.0021231422505307855,
+              "control_rate": 0.0,
+              "uplift": 0.0021231422505307855,
+              "incremental_outcomes_per_1000": 2.1231422505307855,
+              "share_of_positive_increment": 0.08176928560919372
+            },
+            {
+              "decile": 9,
+              "n_users": 900,
+              "treatment_count": 459,
+              "control_count": 441,
+              "treatment_rate": 0.004357298474945534,
+              "control_rate": 0.009070294784580499,
+              "uplift": -0.004712996309634965,
+              "incremental_outcomes_per_1000": -4.712996309634965,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 10,
+              "n_users": 900,
+              "treatment_count": 440,
+              "control_count": 460,
+              "treatment_rate": 0.022727272727272728,
+              "control_rate": 0.017391304347826087,
+              "uplift": 0.005335968379446641,
+              "incremental_outcomes_per_1000": 5.335968379446641,
+              "share_of_positive_increment": 0.2055059298601021
+            }
+          ],
+          "top_fraction_table": [
+            {
+              "fraction_selected": 0.1,
+              "selected_count": 900,
+              "treatment_rate": 0.016055045871559634,
+              "control_rate": 0.021551724137931036,
+              "uplift": -0.005496678266371402,
+              "incremental_outcomes_per_1000": -5.496678266371402
+            },
+            {
+              "fraction_selected": 0.2,
+              "selected_count": 1800,
+              "treatment_rate": 0.016203703703703703,
+              "control_rate": 0.013888888888888888,
+              "uplift": 0.0023148148148148147,
+              "incremental_outcomes_per_1000": 2.314814814814815
+            },
+            {
+              "fraction_selected": 0.3,
+              "selected_count": 2700,
+              "treatment_rate": 0.013533834586466165,
+              "control_rate": 0.010218978102189781,
+              "uplift": 0.0033148564842763843,
+              "incremental_outcomes_per_1000": 3.314856484276384
+            }
+          ]
+        },
+        "x_learner": {
+          "metrics": {
+            "ate": 0.0013244450330866814,
+            "auuc": 0.003193735842082793,
+            "auuc_gain_over_random": 0.0018692908089961114,
+            "qini_auc": 0.0005818523304901552,
+            "qini_coefficient": -8.037018605318552e-05,
+            "selected_decile_uplift": {
+              "1": 0.00888888888888889,
+              "2": 0.0016384408001549073,
+              "3": 0.0,
+              "4": -0.00036791941570419283,
+              "5": 0.00493254887977655,
+              "6": -0.00017806267806267772,
+              "7": -0.00011853959222380295,
+              "8": 0.002188183807439825,
+              "9": -0.004576659038901602,
+              "10": 0.003400822524517559
+            },
+            "top_fraction_uplift": {
+              "top_10pct": 0.00888888888888889,
+              "top_20pct": 0.0055927042653641755,
+              "top_30pct": 0.003580646932835411
+            },
+            "top_decile_share_of_positive_increment": 0.42229737730954364,
+            "fit_and_score_seconds": 0.54
+          },
+          "decile_table": [
+            {
+              "decile": 1,
+              "n_users": 900,
+              "treatment_count": 450,
+              "control_count": 450,
+              "treatment_rate": 0.024444444444444446,
+              "control_rate": 0.015555555555555555,
+              "uplift": 0.00888888888888889,
+              "incremental_outcomes_per_1000": 8.888888888888891,
+              "share_of_positive_increment": 0.42229737730954364
+            },
+            {
+              "decile": 2,
+              "n_users": 900,
+              "treatment_count": 417,
+              "control_count": 483,
+              "treatment_rate": 0.011990407673860911,
+              "control_rate": 0.010351966873706004,
+              "uplift": 0.0016384408001549073,
+              "incremental_outcomes_per_1000": 1.6384408001549073,
+              "share_of_positive_increment": 0.07783979093801632
+            },
+            {
+              "decile": 3,
+              "n_users": 900,
+              "treatment_count": 443,
+              "control_count": 457,
+              "treatment_rate": 0.0,
+              "control_rate": 0.0,
+              "uplift": 0.0,
+              "incremental_outcomes_per_1000": 0.0,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 4,
+              "n_users": 900,
+              "treatment_count": 487,
+              "control_count": 413,
+              "treatment_rate": 0.002053388090349076,
+              "control_rate": 0.002421307506053269,
+              "uplift": -0.00036791941570419283,
+              "incremental_outcomes_per_1000": -0.36791941570419284,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 5,
+              "n_users": 900,
+              "treatment_count": 426,
+              "control_count": 474,
+              "treatment_rate": 0.007042253521126761,
+              "control_rate": 0.002109704641350211,
+              "uplift": 0.00493254887977655,
+              "incremental_outcomes_per_1000": 4.93254887977655,
+              "share_of_positive_increment": 0.234337776230336
+            },
+            {
+              "decile": 6,
+              "n_users": 900,
+              "treatment_count": 468,
+              "control_count": 432,
+              "treatment_rate": 0.002136752136752137,
+              "control_rate": 0.0023148148148148147,
+              "uplift": -0.00017806267806267772,
+              "incremental_outcomes_per_1000": -0.17806267806267773,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 7,
+              "n_users": 900,
+              "treatment_count": 456,
+              "control_count": 444,
+              "treatment_rate": 0.0043859649122807015,
+              "control_rate": 0.0045045045045045045,
+              "uplift": -0.00011853959222380295,
+              "incremental_outcomes_per_1000": -0.11853959222380295,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 8,
+              "n_users": 900,
+              "treatment_count": 457,
+              "control_count": 443,
+              "treatment_rate": 0.002188183807439825,
+              "control_rate": 0.0,
+              "uplift": 0.002188183807439825,
+              "incremental_outcomes_per_1000": 2.1881838074398248,
+              "share_of_positive_increment": 0.10395723183221806
+            },
+            {
+              "decile": 9,
+              "n_users": 900,
+              "treatment_count": 463,
+              "control_count": 437,
+              "treatment_rate": 0.0,
+              "control_rate": 0.004576659038901602,
+              "uplift": -0.004576659038901602,
+              "incremental_outcomes_per_1000": -4.576659038901602,
+              "share_of_positive_increment": 0.0
+            },
+            {
+              "decile": 10,
+              "n_users": 900,
+              "treatment_count": 436,
+              "control_count": 464,
+              "treatment_rate": 0.020642201834862386,
+              "control_rate": 0.017241379310344827,
+              "uplift": 0.003400822524517559,
+              "incremental_outcomes_per_1000": 3.400822524517559,
+              "share_of_positive_increment": 0.16156782368988595
+            }
+          ],
+          "top_fraction_table": [
+            {
+              "fraction_selected": 0.1,
+              "selected_count": 900,
+              "treatment_rate": 0.024444444444444446,
+              "control_rate": 0.015555555555555555,
+              "uplift": 0.00888888888888889,
+              "incremental_outcomes_per_1000": 8.888888888888891
+            },
+            {
+              "fraction_selected": 0.2,
+              "selected_count": 1800,
+              "treatment_rate": 0.01845444059976932,
+              "control_rate": 0.012861736334405145,
+              "uplift": 0.0055927042653641755,
+              "incremental_outcomes_per_1000": 5.592704265364175
+            },
+            {
+              "fraction_selected": 0.3,
+              "selected_count": 2700,
+              "treatment_rate": 0.012213740458015267,
+              "control_rate": 0.008633093525179856,
+              "uplift": 0.003580646932835411,
+              "incremental_outcomes_per_1000": 3.5806469328354114
+            }
+          ]
+        }
+      },
+      "segment_summary": {
+        "high_quantile_threshold": 0.005223853484884101,
+        "low_quantile_threshold": -0.003675287807050616,
+        "high_group_rows": 1800,
+        "low_group_rows": 1800,
+        "high_group_treatment_rate": 0.4816666666666667,
+        "low_group_treatment_rate": 0.49944444444444447,
+        "outcome": "conversion",
+        "best_model": "x_learner",
+        "top_20pct_observed_uplift": 0.0055927042653641755,
+        "bottom_decile_observed_uplift": 0.003400822524517559
+      }
+    }
+  },
+  "artifacts": {
+    "metrics": "reports/metrics.json",
+    "figures_dir": "reports/figures",
+    "model_comparison": "reports/model_comparison.csv",
+    "segments": "reports/segments.csv",
+    "qini_curves": "reports/qini_curves.csv",
+    "validation_predictions": "data\\processed\\validation_predictions.csv.gz"
+  },
+  "runtime_seconds": 4.51
+}
